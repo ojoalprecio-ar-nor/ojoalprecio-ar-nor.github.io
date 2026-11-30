@@ -1,4 +1,4 @@
-# Radar de productos – 23/11/2026
+# Radar de productos – 30/11/2026
 
 0 productos analizados de 294 subcategorías. Top 30 por puntaje:
 
