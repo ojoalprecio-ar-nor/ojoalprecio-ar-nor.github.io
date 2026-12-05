@@ -223,7 +223,27 @@ def mock():
                     "cat": c, "pos": random.randint(1, 10)})
     return out
 
+def probe(token):
+    """Diagnóstico (ML_PROBE=1): qué endpoints responden y si /products trae precio (buy_box_winner)."""
+    for pid in ["MLA29001054", "MLA65939843"]:
+        try:
+            p = http("GET", f"{API}/products/{pid}", token=token)
+            bb = p.get("buy_box_winner") or {}
+            print("PROBE products ok", pid, "| keys:", sorted(p.keys())[:40])
+            print("PROBE buy_box_winner:", {k: bb.get(k) for k in ("price", "original_price", "item_id", "currency_id", "seller_id")})
+        except Exception as e:
+            print("PROBE products ERROR", pid, str(e)[:150])
+    for url in [f"{API}/users/me", f"{API}/highlights/{SITE}/category/MLA1051", f"{API}/products/search?site_id={SITE}&q=ventilador&limit=3",
+                f"{API}/sites/{SITE}/search?q=ventilador&limit=2", f"{API}/items/MLA1449846237"]:
+        try:
+            r = http("GET", url, token=token); print("PROBE ok", url.split("?")[0][-60:], str(r)[:200])
+        except Exception as e:
+            print("PROBE ERROR", url.split("?")[0][-60:], str(e)[:160])
+
+
 def main():
+    if os.environ.get("ML_PROBE"):
+        probe(get_token()); return
     now = dt.datetime.now(dt.timezone.utc)
     today = now.strftime("%Y-%m-%d")
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {}

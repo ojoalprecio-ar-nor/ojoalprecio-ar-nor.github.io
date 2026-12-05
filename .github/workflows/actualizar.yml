@@ -8,6 +8,10 @@ on:
         description: "Código de autorización de Mercado Libre (solo la primera vez, empieza con TG-)"
         required: false
         default: ""
+      probe:
+        description: "Diagnóstico de la API (1 = sí)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -28,6 +32,7 @@ jobs:
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
           ML_AUTH_CODE: ${{ github.event.inputs.auth_code }}
+          ML_PROBE: ${{ github.event.inputs.probe }}
         run: python scripts/update.py
       - name: Guardar cambios
         if: always()
