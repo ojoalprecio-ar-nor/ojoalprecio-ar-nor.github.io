@@ -234,11 +234,12 @@ def probe(token):
         except Exception as e:
             print("PROBE products ERROR", pid, str(e)[:150])
     for url in [f"{API}/users/me", f"{API}/highlights/{SITE}/category/MLA1051", f"{API}/products/search?site_id={SITE}&q=ventilador&limit=3",
-                f"{API}/sites/{SITE}/search?q=ventilador&limit=2", f"{API}/items/MLA1449846237"]:
+                f"{API}/sites/{SITE}/search?q=ventilador&limit=2", f"{API}/items/MLA1449846237",
+                f"{API}/applications/{os.environ.get('ML_CLIENT_ID','')}", f"{API}/users/me/applications"]:
         try:
-            r = http("GET", url, token=token); print("PROBE ok", url.split("?")[0][-60:], str(r)[:200])
+            r = http("GET", url, token=token); print("PROBE ok", url.split("?")[0][-60:], str(r)[:900])
         except Exception as e:
-            print("PROBE ERROR", url.split("?")[0][-60:], str(e)[:160])
+            print("PROBE ERROR", url.split("?")[0][-60:], str(e)[:400])
 
 
 def main():
