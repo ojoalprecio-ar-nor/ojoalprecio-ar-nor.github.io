@@ -237,7 +237,10 @@ def probe(token):
                 f"{API}/sites/{SITE}/search?q=ventilador&limit=2", f"{API}/items/MLA1449846237",
                 f"{API}/applications/{os.environ.get('ML_CLIENT_ID','')}", f"{API}/users/me/applications"]:
         try:
-            r = http("GET", url, token=token); print("PROBE ok", url.split("?")[0][-60:], str(r)[:900])
+            r = http("GET", url, token=token)
+            if "/users/" in url and isinstance(r, dict):  # no publicar datos personales en el log (repo público)
+                r = {k: r.get(k) for k in ("id", "nickname", "site_id", "status")}
+            print("PROBE ok", url.split("?")[0][-60:], str(r)[:900])
         except Exception as e:
             print("PROBE ERROR", url.split("?")[0][-60:], str(e)[:400])
 
