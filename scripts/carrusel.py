@@ -432,6 +432,8 @@ def mandar_telegram(rutas, texto):
 
 
 if __name__ == "__main__":
+    if CFG.get("pausa_precios") and "--forzar" not in sys.argv:
+        print("Carrusel en pausa (pausa_precios=true)"); sys.exit(0)
     ids = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--ids=")), None)
     sel, tope, rutas = generar(ids)
     print("productos:", [corto(p["name"]) for p in sel])

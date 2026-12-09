@@ -50,6 +50,8 @@ def send(token, chat, p):
         return json.loads(r.read().decode())
 
 def main():
+    if CFG.get("pausa_precios"):
+        print("Publicaciones con precio en pausa (pausa_precios=true): Mercado Libre bloquea la actualización de precios"); return
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = CFG.get("telegram_chat", "").strip()
     if not token or not chat:

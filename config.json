@@ -35,5 +35,6 @@
   "carrusel_tope": 120000,
   "tema": [],
   "trend_terms": 10,
-  "min_products": 30
+  "min_products": 30,
+  "pausa_precios": true
 }

@@ -29,6 +29,8 @@ def page_token(token, page):
         return token
 
 def main():
+    if CFG.get("pausa_precios"):
+        print("Publicaciones con precio en pausa (pausa_precios=true): Mercado Libre bloquea la actualización de precios"); return
     if not CFG.get("facebook_enabled", True):
         print("Facebook pausado (facebook_enabled=false en config.json)"); return
     token = os.environ.get("FB_PAGE_TOKEN", "").strip()
